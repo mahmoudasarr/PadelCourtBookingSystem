@@ -15,6 +15,24 @@ using namespace std;
 
 class PadelSystem {
  private:
+  void clearScreen() {
+#ifdef _WIN32
+    system("cls");
+#else
+    cout << "\033[2J\033[H";
+#endif
+  }
+
+  void pauseProgram() {
+#ifdef _WIN32
+    pauseProgram();
+#else
+    cout << "Press Enter to continue...";
+    string line;
+    getline(cin, line);
+#endif
+  }
+
   vector<Owner> owners;
   vector<Renter> renters;
   vector<PadelCourt> courts;
@@ -76,7 +94,7 @@ class PadelSystem {
 
     cout << "Owner account created successfully! Your ID is: "
          << newOwner.getId() << endl;
-    system("pause");
+    pauseProgram();
     return owners.size() - 1;
   }
 
@@ -98,14 +116,13 @@ class PadelSystem {
   // ================== ownerMenu ==================
 
   void ownerMenu(int ownerIndex) {
-    system("cls");
+    clearScreen();
 
     cout << "\nWelcome, " << owners[ownerIndex].getName() << "  (^o^)\n";
     int ownerId = owners[ownerIndex].getId();
 
     int choice = -1;
     while (choice != 0) {
-      system("color 0E");
       cout << "\n======== What do you wont to do ?========\n";
       cout << "1. Add New Padel Court\n";
       cout << "2. View My Courts\n";
@@ -159,23 +176,22 @@ class PadelSystem {
         }
       } else if (choice != 0) {
         cout << "Wrong choice! Try again.\n";
-        system("pause");
+        pauseProgram();
       }
     }
     cout << "Logged out successfully." << endl;
-    system("pause");
+    pauseProgram();
   }
 
   // ================== renterMenu ==================
 
   void renterMenu(int renterIndex) {
-    system("cls");
+    clearScreen();
     cout << "\nWelcome, " << renters[renterIndex].getName() << "  (^o^)\n";
     int renterId = renters[renterIndex].getId();
 
     int choice = -1;
     while (choice != 0) {
-      system("color 70");
       cout << "\n======== What do you wont to do? ========\n";
       cout << "1. Browse Courts & Book\n";
       cout << "2. View My Bookings\n";
@@ -294,11 +310,11 @@ class PadelSystem {
         }
       } else if (choice != 0) {
         cout << "Wrong choice! Try again.\n";
-        system("pause");
+        pauseProgram();
       }
     }
     cout << "Logged out successfully.\n";
-    system("pause");
+    pauseProgram();
   }
 
   // ================== (Test Data)  ==================
@@ -371,8 +387,7 @@ class PadelSystem {
   void run() {
     int choice = -1;
     while (choice != 0) {
-      system("cls");  // بتنضف كل اللي فوقها
-      system("color 0B");
+      clearScreen();
       cout << "\n================ Welcome to Padel System =============\n";
       cout << "1. Login / Register as Owner\n";
       cout << "2. Login / Register as Renter\n";
@@ -426,13 +441,13 @@ class PadelSystem {
             allUsers[i]->displayInfo();
           }
         }
-        system("pause");
+        pauseProgram();
       } else if (choice != 0) {
         cout << "Wrong choice! Try again.\n";
-        system("pause");
+        pauseProgram();
       }
     }
     cout << "Thank you for using Padel System. Goodbye! (^o^)\n";
-    system("pause");
+    pauseProgram();
   }
 };

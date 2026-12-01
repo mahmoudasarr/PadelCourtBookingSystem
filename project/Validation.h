@@ -56,18 +56,36 @@ class Validation {
     return false;
   }
   static bool isValidEmail(string email) {
-    bool hasAt = false;~
-    bool hasDot = false;
-
+    if (email.length() < 6) {
+      return false;
+    }
+    int atPos = -1;
+    int atCount = 0;
     for (int i = 0; i < email.length(); i++) {
-      if (email[i] == ' ') return false;  // ممنوع مسافات
-      if (email[i] == '@') hasAt = true;
-      if (email[i] == '.') hasDot = true;
+      if (email[i] == ' ') {
+        return false;
+      }
+      if (email[i] == '@') {
+        atCount++;
+        atPos = i;
+      }
     }
-    if (hasAt && hasDot && email.length() >= 6) {
-      return true;
+    if (atCount != 1) {~
+      return false;
     }
-    return false;
+    if (atPos == 0) {
+      return false;
+    }
+    bool dotAfterAt = false;
+    for (int i = atPos + 1; i < email.length(); i++) {
+      if (email[i] == '.') dotAfterAt = true;
+    }
+    if (!dotAfterAt) return false;
+
+    // آخر حرف مينفعش يكون نقطة
+    if (email[email.length() - 1] == '.') return false;
+
+    return true;
   }
 
   static string readName() {

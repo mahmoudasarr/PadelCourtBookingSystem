@@ -1,72 +1,80 @@
+// سبق وقولتلك علي اللحاجات اللي في الكود اللي عازت تغير دا الكود بعد ماظبطها
+// سوا بقى كان فلديشن او تعديل في الكود 
 #pragma once
 #include <iostream>
 #include <string>
-
-#include "Validation.h"
+#include"Validation.h"
 using namespace std;
 
 class Person {
- protected:
-  int id, age;
-  string name, gender, phone, email;
+protected:
+    int id,age;
+    string name,gender,phone,email;
+   
+public:
+   
+    Person() : id(0), name(""), gender(""), age(0), phone(""), email("") {}
 
- public:
-  Person() : id(0), name(""), gender(""), age(0), phone(""), email("") {}
-  Person(int id, string name, string gender, int age, string phone,
-         string email)
-      : id(0), age(0) {
-    setId(id);
-    setName(name);
-    setGender(gender);
-    setAge(age);
-    setPhone(phone);
-    setEmail(email);
-  }
-  // ليه مش كتب this->age = age; مباشرة؟ لأنه كده كان هيقبل أي قيمة. لما ينادي
-  // setAge(age) القيمة بتعدّي على isValidAge الأول.
-  virtual ~Person() {}
-
-  void setId(int id) {
-    if (id > 0) {
-      this->id = id;
+    Person(int id, string name, string gender, int age, string phone, string email)
+        : id(0), age(0) {
+        setId(id);
+        setName(name);
+        setGender(gender);
+        setAge(age);
+        setPhone(phone);
+        setEmail(email);
     }
-  }
-  int getId() const { return id; }
 
-  void setName(string name) {
-    if (Validation::isValidName(name)) {
-      this->name = name;
+    
+    virtual ~Person() {}
+
+ 
+    void setId(int id) {
+        if (id > 0) {
+            this->id = id;
+        }
     }
-  }
-  string getName() const { return name; }
+    int getId() const { return id; }
 
-  void setGender(string gender) {
-    if (Validation::isValidGender(gender)) {
-      this->gender = gender;
+
+    void setName(string name) {
+        if (Validation::isValidName(name)) {
+            this->name = name;
+        }
     }
-  }
-  string getGender() const { return gender; }
+    string getName() const { return name; }
 
-  void setAge(int age) {
-    if (Validation::isValidAge(age)) {
-      this->age = age;
+    void setGender(string gender) {
+        if (Validation::isValidGender(gender)) {
+            this->gender = gender;
+        }
     }
-  }
-  int getAge() const { return age; }
+    string getGender() const { return gender; }
 
-  void setPhone(string phone) {
-    if (Validation::isValidPhone(phone)) {
-      this->phone = phone;
+    void setAge(int age) {
+        if (Validation::isValidAge(age)) {
+            this->age = age;
+        }
     }
-  }
-  string getPhone() const { return phone; }
+    int getAge() const { return age; }
 
-  void setEmail(string email) {
-    if (Validation::isValidEmail(email)) {
-      this->email = email;
+
+    void setPhone(string phone) {
+        if (Validation::isValidPhone(phone)) {
+            this->phone = phone;
+        }
     }
-  }
-  string getEmail() const { return email; }
+    string getPhone() const { return phone; }
 
-  virtual void displayInfo() const = 0;
+
+    void setEmail(string email) {
+        if (Validation::isValidEmail(email)) {
+            this->email = email;
+        }
+    }
+    string getEmail() const { return email; }
+
+
+    
+    virtual void displayInfo() const = 0;
 };

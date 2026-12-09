@@ -49,7 +49,7 @@ public:
 	string getRenterName() const { return renterName; }
 	string getDate() const { return date; }
 	int getStartHour() const { return startHour; }
-	int getEndHour() const { return endHour; }  ////  <<< مكنتش عال ريتيرن يامحسن م
+	int getEndHour() const { return endHour; }  ////  <<< مكنتش عامل ريتيرن يامحسن 
 	double getTotalCost() const { return totalCost; }
 	bool getIsCancelled() const { return isCancelled; }
 

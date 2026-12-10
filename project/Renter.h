@@ -3,7 +3,6 @@
 
 class Renter : public Person {
 private:
-  // مش بندي قيم هنا يامحمود لو هاندي قيم ابتدائية اللي هيا الدفلت يبقى هانعمل ديفلت كونستركتور وندي القيم فيها
     int totalBookings; 
 
 public:
@@ -14,7 +13,6 @@ public:
     }
 
     void setTotalBookings(int totalBookings) 
-    // عدلتلك حتت البرمتير لاننا عندانا بوينر زيس نقدر نستخدمه 
     {
         if (totalBookings >= 0) {
             this->totalBookings = totalBookings;
@@ -28,8 +26,6 @@ public:
     void incrementBookings() {
         totalBookings++;
     }
-   // حتت العرض برضو ظبطهالك بيخث يطبع كل المعلومات و كمان يطبع يعرف اللي بيستخدم الكونسل يقوله ان المعلومات دي بتاعت مين
-   // وخليت صورة العرض موحده في اي فنكشن بتعرض معلومات علي شان الاكواد كلها تبقى فورمه واحده في الطباعة 
     void displayInfo() const override {
         cout << "======== This info about Renter's Name: ( " << name << " ) ========\n" << endl;
         cout << "ID             : " << id << endl;

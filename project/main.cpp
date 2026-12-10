@@ -1,8 +1,7 @@
 #include "PadelSystem.h"
 
-int main()
-{
-    PadelSystem system;
-    system.run();
-    return 0;
+int main() {
+  PadelSystem system;
+  system.run();
+  return 0;
 }

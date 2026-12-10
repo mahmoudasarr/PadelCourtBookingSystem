@@ -1,6 +1,5 @@
 #pragma once
-#include "HAMZA_Person.h" //   هنا انت كنت عامل هاشتاج غلط فا عدلت اسامي الكلاسات علي شان البرسون يظهر في الملف دا
-// باقي التعديلات كانت بيزد علي البيرسون اساسا يانجم 
+#include "HAMZA_Person.h"
 class Owner : public Person {
 private:
     int courtsCount;
